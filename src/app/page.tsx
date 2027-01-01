@@ -5,10 +5,12 @@ import { Catalogue } from '@/components/catalogue';
 import { EnquiryCTA } from '@/components/enquiry-cta';
 import TestimonialMarquee from '@/components/ui/marquee-01';
 import { experiences } from '@/lib/experiences';
-import { publishedReviews } from '@/lib/reviews';
+import { getPublishedReviews } from '@/lib/review-store';
 import { metadata } from '@/lib/site';
 export const generateMetadata = () => metadata('Travel Agency in Brits', 'DDTC Travel Agency in Rabokala, Brits plans South African holidays, international packages and group travel. Explore trips and enquire on WhatsApp.', '/');
-export default function Home() {
+export const revalidate = 300;
+export default async function Home() {
+  const publishedReviews = await getPublishedReviews();
   return <>
     <section className="hero container-wide" aria-labelledby="hero-title"><Photograph className="hero-photo" src="cape-town-hero.jpg" alt="Panoramic Cape Town coastline with the Atlantic Ocean and mountains" priority sizes="100vw"/><div className="hero-scrim"/>
       <div className="hero-content"><h1 id="hero-title">Explore More.<br/>Create Memories.</h1><p>Thoughtfully planned holidays for individuals,<br className="desktop-break"/> families, social groups and corporate travellers.</p><div className="hero-actions"><Link className="button button-booking" href="/contact">Plan Your Trip <ArrowUpRight size={19}/></Link><Link className="hero-secondary" href="/experiences">Explore Experiences <ArrowUpRight size={17}/></Link></div></div>

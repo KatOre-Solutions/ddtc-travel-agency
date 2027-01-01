@@ -2,6 +2,7 @@ node_modules/
 .next/
 out/
 .env*
+.data/
 !.env.example
 *.tsbuildinfo
 playwright-report/

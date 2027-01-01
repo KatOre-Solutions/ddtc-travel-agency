@@ -18,5 +18,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-ZA" className={`${jakarta.variable} ${dm.variable}`}><body><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/><SectionMotion/><JsonLd data={websiteSchema()}/></body></html>;
+  return <html lang="en-ZA" data-scroll-behavior="smooth" className={`${jakarta.variable} ${dm.variable}`}><body><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/><SectionMotion/><JsonLd data={websiteSchema()}/></body></html>;
 }

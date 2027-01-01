@@ -9,10 +9,12 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "reviews:import": "tsx scripts/import-reviews.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
+    "firebase-admin": "^14.7.0",
     "lucide-react": "^0.468.0",
     "next": "^16.4.4",
     "react": "^19.3.1",

@@ -1,5 +1,7 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { publishedReviews } from '../../src/lib/reviews';
+// Reviews approved on the staff page follow the ones kept in the code, so read the full order from the page.
+const shownNames = (page: Page) => page.locator('.stagger-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('aria-label')!.replace(/^\d+ of \d+: /, '')));
 
 test('Reviews carousel cycles through the approved full reviews and wraps in both directions', async ({ page }) => {
   await page.goto('/reviews');
@@ -14,9 +16,11 @@ test('Reviews carousel cycles through the approved full reviews and wraps in bot
     await expect(detail.getByRole('img', { name: '5 out of 5 stars' })).toBeVisible();
     await next.click();
   }
+  const names = await shownNames(page);
+  for (let index = publishedReviews.length; index < names.length; index++) await next.click();
   await expect(page.getByRole('article', { name: `Full review by ${publishedReviews[0].name}` })).toBeVisible();
   await previous.click();
-  await expect(page.getByRole('article', { name: `Full review by ${publishedReviews.at(-1)!.name}` })).toBeVisible();
+  await expect(page.getByRole('article', { name: `Full review by ${names.at(-1)}` })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(carousel.locator('img')).toHaveCount(0);
   await expect(page.getByText('COMPANY', { exact: false })).toHaveCount(0);
@@ -31,7 +35,7 @@ test('carousel supports keyboard navigation and reduced motion without losing re
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('article', { name: `Full review by ${publishedReviews[1].name}` })).toBeVisible();
   await page.keyboard.press('End');
-  await expect(page.getByRole('article', { name: `Full review by ${publishedReviews.at(-1)!.name}` })).toBeVisible();
+  await expect(page.getByRole('article', { name: `Full review by ${(await shownNames(page)).at(-1)}` })).toBeVisible();
   await page.keyboard.press('Home');
   await expect(page.getByRole('article', { name: `Full review by ${publishedReviews[0].name}` })).toBeVisible();
   expect(await carousel.locator('.stagger-card-active').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');

@@ -8,8 +8,12 @@ export type CustomerReview = {
   excerpt: string;
 };
 
+// The reviews DDTC collected before the review form existed. The live copies are in Firestore, put there by
+// `npm run reviews:import`; manage them on the staff page. These are used only for that import and when
+// review storage is not connected.
 // Names, publication permission and five-star ratings confirmed by the client
 // through the site owner on 6 November 2026. See docs/REVIEW-SOURCES.md.
+export const originalReviewsDate = '2026-11-06T09:24:36.000Z';
 export const customerReviews: CustomerReview[] = [
   {
     id: 'katlego-masibe', name: 'Katlego Masibe', trip: 'Mpumalanga', rating: 5, publicationApproved: true,
