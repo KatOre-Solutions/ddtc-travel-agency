@@ -38,7 +38,7 @@ export default function TestimonialMarquee({ reviews }: { reviews: CustomerRevie
   }, []);
 
   return <div className="review-marquee-widget" ref={root}>
-    <div className="container marquee-controls"><p className="small muted">Five-star reviews from our travellers.</p><button type="button" className="marquee-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? <Play size={15} aria-hidden="true"/> : <Pause size={15} aria-hidden="true"/>}{paused ? 'Resume reviews' : 'Pause reviews'}</button></div>
+    <div className="container marquee-controls"><p className="small muted">{reviews.every((review) => review.rating === 5) ? 'Five-star reviews' : 'Reviews'} from our travellers.</p><button type="button" className="marquee-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? <Play size={15} aria-hidden="true"/> : <Pause size={15} aria-hidden="true"/>}{paused ? 'Resume reviews' : 'Pause reviews'}</button></div>
     <div className="review-marquee-rows" onPointerDown={(event) => { if (event.pointerType === 'touch') setPaused(true); }}>
       <Marquee pauseOnHover paused={paused || !inView}>{firstRow.map((review) => <ReviewCard key={review.id} review={review}/>)}</Marquee>
       {secondRow.length > 0 && <Marquee reverse pauseOnHover paused={paused || !inView}>{secondRow.map((review) => <ReviewCard key={review.id} review={review}/>)}</Marquee>}
