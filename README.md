@@ -56,9 +56,21 @@ Place legally reusable images in `public/images`, update the trip’s image and 
 
 The client-selected official logo is preserved in `brand-source/DDTC-primary-client-original.png`. `public/brand/` contains the full primary PNG, contour-traced SVG family and transparent PNG exports. The header uses the horizontal white/gold adaptation on desktop and the exact outlined DDTC wordmark on mobile; the footer uses the full white/gold logo. See `docs/LOGO-ASSETS.md` for source fidelity, variant usage and professional artwork limitations. These are raster-derived web vectors, not claimed to be original professional vector masters.
 
-## Approve a testimonial
+## Original testimonials
 
-Edit `src/lib/reviews.ts`. The five current reviews, names, publication permission and five-star ratings were confirmed by the client through the site owner on 6 November 2026. Original submissions and editing notes are preserved in `docs/REVIEW-SOURCES.md`. Keep each reviewer's meaning and voice; do not add unsupported claims, portraits, surnames, destinations or ratings. Leave new entries unapproved until permission is confirmed, and use a null rating unless the rating is confirmed. Both the reviews page and homepage use only approved records. The marquee shows their excerpts with opposing rows, pause/resume and hover/touch pause; reduced-motion preferences show a static list. Decorative repeat groups are hidden from screen readers. The reviews page is eligible for indexing when the site-wide launch switch is enabled.
+The five reviews collected before the review form existed are stored in Firestore as approved reviews and managed at `/staff/reviews` like any other. `src/lib/reviews.ts` holds the copies used to import them (`npm run reviews:import`) and to show reviews when storage is not connected; editing it does not change reviews already in Firestore. The import skips reviews that exist or that staff deleted, so it is safe to run again. Names, permission and ratings were confirmed on 6 November 2026; original submissions are in `docs/REVIEW-SOURCES.md`. Keep each reviewer's meaning and voice.
+
+The homepage marquee shows excerpts with opposing rows, pause/resume and hover/touch pause; reduced-motion preferences show a static list, and repeat groups are hidden from screen readers. If Firestore cannot be reached, the live site keeps its last good pages. If that happens during a build, reviews are left out until the next refresh, within about five minutes.
+
+## Ask customers for a review
+
+Staff follow the Staff link in the site footer and sign in once with the team passcode; the session lasts 12 hours. On "Ask for a review" they enter a customer's name and trip, and get a personal link with ready-made WhatsApp and email messages. Staff send the message themselves; the site sends nothing to customers. The link opens `/review/<token>`, where the customer gives a rating, a review and optional publication permission. Links expire after 60 days.
+
+Set `REVIEW_LINK_SECRET` (32+ characters) and `REVIEW_STAFF_PASSCODE` (12+) in `.env.local` or hosting; without them the feature is off. Changing the secret ends every link already sent.
+
+Submitted reviews are saved in the Firestore `reviews` collection as pending, one per link. Staff approve or hide them on "Approve reviews" (`/staff/reviews`). Delete asks for confirmation, then erases the review and keeps only its link reference, so a used link stays used. Approved reviews appear on the homepage and reviews page after the original five, newest first. A review without the customer's publication permission can never be approved. If Resend is configured, DDTC also gets each review by email. If storage and email are both unavailable, the customer is offered WhatsApp.
+
+To connect Firebase, create a project with a Firestore database in production mode (locked rules; only this server reads it), generate a service account key, and copy `project_id`, `client_email` and `private_key` into `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` and `FIREBASE_PRIVATE_KEY`. Never commit the key file. Without Firebase, `REVIEW_LOCAL_STORE=.data/reviews.json` saves reviews to a local file in development only.
 
 ## Enquiry delivery
 
